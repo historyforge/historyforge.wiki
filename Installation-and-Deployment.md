@@ -84,27 +84,41 @@ dokku domains:add hf yourdomain.com www.yourdomain.com
 dokku config:set hf PROXY_BUFFERS="8 512k" PROXY_BUFFER_SIZE="512k" PROXY_BUSY_BUFFERS_SIZE="512k"
 ```
 
-8. Open up the file ".exampleconfig" in the project folder. Here is the most tedious part of the whole enterprise.
-- for SECRET_KEY_BASE and DEVISE_SECRET_KEY, go to passwordsgenerator.net and create strong passwords with no symbols with length of 23.
-- for sending "forgot password" emails, go to sendgrid.com and set up a free account, create an API key, and paste it in the SMTP_PASSWORD spot.
-- set up Google API Console with billing, and add the Maps Javascript API. Paste the key into the relevant spot. There is room for two so that you can limit the public maps key to your domain and limit the geocoding key to server access only. If you have troubles Google searches will have to suffice.
-- the recaptcha key (search Google) will cut down on spam contact mail
-- replace all the email address and the base URL with values that make sense for you
+# Configure HistoryForge
+Here is the most tedious part of the whole enterprise. On your local computer, open up the file ".exampleconfig" in the root of the project folder.
 
-Once you've filled in all the blanks, copy the whole file and paste it into your SSH terminal where earlier you pasted those `dokku` commands. It should churn a bit and tell you that the `App hf has not been deployed.`
+### Secret keys
+For SECRET_KEY_BASE and DEVISE_SECRET_KEY, go to [a password generator](https://passwordsgenerator.net) and create strong passwords with no symbols with length of 23. These are used to encrypt session cookies and passwords.
 
-9. Time to push the code from your local machine to the droplet. In a different terminal window, from the project folder, type:
+### Email sending
+HistoryForge sends email to invite new users, to reset passwords, and for contact forms. So you'll need an email sending account. We use [SendGrid](https://sendgrid.com). Set up a free account, create an API key, and paste it in the SMTP_PASSWORD spot.
+
+### Google Maps
+Google Maps are at the heart of HistoryForge. You'll need to get an API key to use Google Maps. As this is a common procedure in the world, Google has [instructions](https://developers.google.com/maps/documentation/javascript/get-api-key).
+Set up Google API Console with billing. You'll need to add the Maps Javascript API and the Geocoding API. Paste the keys into the relevant spots. There is room for two so that you can limit the public maps key to your domain and limit the geocoding key to server access only. 
+
+### ReCaptcha
+Unless you want your contact form to pelt you with all kinds of spam, you'll need to set up a free ReCaptcha account. Go to [google.com/recaptcha](https://google.com/recaptcha) and create a V2 Checkbox. Enter the keys into the example config.
+
+Finally, replace all the email address and the base URL with values that make sense for you
+
+Once you've filled in all the blanks, log into your HF server. Copy the whole file and paste it into your SSH terminal where earlier you pasted those `dokku` commands. Press <Enter>. It should churn a bit and then tell you that the `App hf has not been deployed.`
+
+# Shebang
+Time to bring your HistoryForge to life. Push the code from your local machine to the droplet. From a terminal on your local computer, in your HistoryForge project folder, type:
 ```
 git push dokku master
 ```
 It should churn and gurgle for a long time with messages about fetching buildpacks, installing, detecting, writing, etc. Once it's done, you should be able to open it in a web browser.
 
-10. Secure it with SSL. SSH back into the droplet and type:
+# Security
+Time to add SSL to your HistoryForge. That's what puts the S on HTTPS. SSH back into the droplet and type:
 ```
 dokku letsencrypt hf
 ```
 
-11. Initialize the application. In the same place as you just did the letsencrypt thing, now type:
+# Initialize HistoryForge
+SSH into the server (if you're not already there from the previous step) and type:
 ```
 dokku enter hf web
 ```
@@ -113,4 +127,4 @@ You should soon see a prompt that starts with `herokuishuser`. Then type:
 bundle exec rails init
 ```
 
-It should churn and gurgle for a bit as it loads data. Then it will ask you for a user name and email to generate a super user account. Its final act will be to give you the password. Finally, `exit` to get out of the dokku shell.
+It should churn and gurgle for a bit as it loads data. Then it will ask you for a user name and email to generate a super user account. Its final act will be to give you the password. Finally, `exit` to get out of the dokku shell. You now have a running HistoryForge!
