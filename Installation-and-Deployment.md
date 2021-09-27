@@ -1,40 +1,54 @@
-1. Log into your Digitalocean account. (Or other hosting provider assuming you know what you are doing...)
-2. Create -> Droplets with the following settings:
+These instructions guide you through setting up HistoryForge to run on a single server for your community.
+
+# Prerequisites
+## Your computer
+A Mac, Linux, or Windows computer running Git. For Windows, use the Git Bash Client.
+## A hosting server
+We use DigitalOcean but the choice is entirely yours. The instructions are specific to DigitalOcean but are readily adaptable to AWS if you know what you are doing.
+
+# Fire up the Server
+From your DigitalOcean dashboard, create a new droplet with the following settings:
     - Distribution: Ubuntu 20.04 (LTS)
-    - Plan: Basic $10/mo to start, upgrade leter as needed
-    - Choose a data center near you, preferably New York 1
+    - Plan: Basic $10/mo to start. You can upgrade later as needed.
+    - Choose a data center near you. We use New York 1.
     - Select additional options: Monitoring
     - Authentication - by SSH Key NOT password - follow the instructions if you don't have an SSH key and/or don't know what that means!
     - Finalize and create 1 droplet - give it a meaningful name such as "historyforge"
     - Enable Backups
     - Copy the IP address of the droplet created
 
-3. While droplet is building, download the code from GitHub to your computer: 
+# Get the Code
+While droplet is building, download the code from GitHub to your computer: 
 ```
 git clone git@github.com:historyforge/historyforge.git`
 ```
 
-4. Connect it to the droplet you just created:  (hf is short for historyforge, to save typing)
+Connect the code to the droplet you just created:  (hf is short for historyforge, to save typing)
 ```
 git remote add dokku dokku@DROPLET.IP.NUMBER.HERE:hf
 ```
 
-5. Log into your new droplet using SSH (these instructions work for Mac and Linux, ought to work for Windows Powershell):
+You won't be running the code on your computer unless you want to. It is just a current necessary step because of the way Dokku works.
+
+# Prepare the Server
+Log into your new droplet using SSH in the terminal (Terminal app or Git Bash Client).
 ```
 ssh root@YOUR.SERVER.IP.ADDRESS
 ```
 
 Logged in? First update the system. It will ask you a few questions - say yes - and churn for awhile.
 ```
-apt update && apt upgrade && apt autoremove
+apt update -qq && apt upgrade -y && apt autoremove -y
 ```
+
 While the updates install, it is a good time to go to your DNS provider and set up the domain you will use for your historyforge installation. You need to create an "A" record pointing at the IP address. So I might create an A record for `historyforge.thehistorycenter.net` to point to `157.230.234.235`.
 
-Now install dokku:
+Now install dokku. Go here to get the most current [installation instructions](https://dokku.com/docs/getting-started/installation/), which will look something like the following but with the current version number:
 ```
 wget https://raw.githubusercontent.com/dokku/dokku/v0.21.4/bootstrap.sh;
 sudo DOKKU_TAG=v0.21.4 bash bootstrap.sh
 ```
+
 It will churn and gurgle for a few minutes as it installs Docker, herokuish, nginx, dokku, and other packages. While it churns open a web browser and enter the IP address of your droplet in the address bar. When the install is complete, keep refreshing until you see a page that says "Dokku Setup". It should have a big text box with your SSH key in it. Click "complete setup". Failure to do this will leave your system vulnerable to hacking.
 
 After you have done that final confirmation step, reboot your droplet:
@@ -42,21 +56,30 @@ After you have done that final confirmation step, reboot your droplet:
 reboot
 ```
 
-7. Setup dokku:
+# Set Up the Server
 ```
+# Log into the server:
 ssh root@YOUR.SERVER.IP.ADDRESS
 
+# Install the necessary dokku plugins:
 dokku plugin:install https://github.com/dokku/dokku-postgres.git postgres
 dokku plugin:install https://github.com/dokku/dokku-letsencrypt.git
 
+# Create the app on Dokku:
 dokku apps:create hf
+
+# Create the persistent file storage location (aka where to put image and document files you upload)
 cd /var/lib/dokku/data/storage
 mkdir storage
 chown -R 32767:32767 storage
 cd
 dokku storage:mount hf /var/lib/dokku/data/storage/storage:/app/storage
+
+# Create the database:
 dokku postgres:create hf
 dokku postgres:link hf hf
+
+# Get your app ready to talk to the web:
 dokku domains:add hf yourdomain.com www.yourdomain.com
 dokku config:set hf PROXY_BUFFERS="8 512k" PROXY_BUFFER_SIZE="512k" PROXY_BUSY_BUFFERS_SIZE="512k"
 ```
