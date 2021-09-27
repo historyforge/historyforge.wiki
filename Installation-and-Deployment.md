@@ -2,7 +2,7 @@ These instructions guide you through setting up HistoryForge to run on a single 
 
 # Prerequisites
 ## Your computer
-A Mac, Linux, or Windows computer running Git. For Windows, use the Git Bash Client.
+A Mac, Linux, or Windows computer running Git. For Windows, use the Git Bash Client. You'll need to be able to clone this repository and push it onto a cloud server.
 ## A hosting server
 We use DigitalOcean but the choice is entirely yours. The instructions are specific to DigitalOcean but are readily adaptable to AWS if you know what you are doing.
 
