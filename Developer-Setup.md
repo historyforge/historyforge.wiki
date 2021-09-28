@@ -79,3 +79,4 @@ rails db:seed RAILS_ENV=test
 ```
 rspec
 ```
+If a bunch of tests fail for no apparent reason, it is likely that database migrations have caused the seed data to be expunged from the test database. Just run the db:seed command again.
