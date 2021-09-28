@@ -8,14 +8,14 @@ We use DigitalOcean but the choice is entirely yours. The instructions are speci
 
 # Fire up the Server
 From your DigitalOcean dashboard, create a new droplet with the following settings:
-    - Distribution: Ubuntu 20.04 (LTS)
-    - Plan: Basic $10/mo to start. You can upgrade later as needed.
-    - Choose a data center near you. We use New York 1.
-    - Select additional options: Monitoring
-    - Authentication - by SSH Key NOT password - follow the instructions if you don't have an SSH key and/or don't know what that means!
-    - Finalize and create 1 droplet - give it a meaningful name such as "historyforge"
-    - Enable Backups
-    - Copy the IP address of the droplet created
+* Distribution: Ubuntu 20.04 (LTS)
+* Plan: Basic 0/mo to start. You can upgrade later as needed.
+* Choose a data center near you. We use New York 1.
+* Select additional options: Monitoring
+* Authentication - by SSH Key NOT password - follow the instructions if you don't have an SSH key and/or don't know what that means!
+* Finalize and create 1 droplet - give it a meaningful name such as "historyforge"
+* Enable Backups
+* Copy the IP address of the droplet created
 
 # Get the Code
 While droplet is building, download the code from GitHub to your computer: 
