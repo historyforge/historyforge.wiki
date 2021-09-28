@@ -60,7 +60,10 @@ When you refresh the page, it should look normal.
 Chances are you would rather start with some census data rather than inputting your own. There is a mechanism designed just for this purpose, and only this purpose.
 
 ### Export some data
-First go to an existing HistoryForge installation, click on "Data" in the top bar, and choose a census year. Then click on "Fields", "Check All", and "Submit". Then click "CSV". You will now import the downloaded file. Fill in the following command with the correct year and file path:
+First go to an existing HistoryForge installation, click on "Data" in the top bar, and choose a census year. Then click on "Fields", "Check All", and "Submit". Then click "CSV". 
+
+### Load the data
+You will now import the downloaded file. Make sure you've run the seed and init commands, otherwise it won't import any records because of failed validations. Fill in the following command with the correct year and file path:
 ```
 rails import:census YEAR=1910 FILE=/path/to/Downloads/historyforge-census-records-1910.csv
 ```
