@@ -93,15 +93,6 @@ For SECRET_KEY_BASE and DEVISE_SECRET_KEY, go to [a password generator](https://
 ### Email sending
 HistoryForge sends email to invite new users, to reset passwords, and for contact forms. So you'll need an email sending account. We use [SendGrid](https://sendgrid.com). Set up a free account, create an API key, and paste it in the SMTP_PASSWORD spot.
 
-### Google Maps
-Google Maps are at the heart of HistoryForge. You'll need to get an API key to use Google Maps. As this is a common procedure in the world, Google has [instructions](https://developers.google.com/maps/documentation/javascript/get-api-key).
-Set up Google API Console with billing. You'll need to add the Maps Javascript API and the Geocoding API. Paste the keys into the relevant spots. There is room for two so that you can limit the public maps key to your domain and limit the geocoding key to server access only. 
-
-### ReCaptcha
-Unless you want your contact form to pelt you with all kinds of spam, you'll need to set up a free ReCaptcha account. Go to [google.com/recaptcha](https://google.com/recaptcha) and create a V2 Checkbox. Enter the keys into the example config.
-
-Finally, replace all the email address and the base URL with values that make sense for you
-
 Once you've filled in all the blanks, log into your HF server. Copy the whole file and paste it into your SSH terminal where earlier you pasted those `dokku` commands. Press <Enter>. It should churn a bit and then tell you that the `App hf has not been deployed.`
 
 # Shebang
@@ -128,3 +119,19 @@ bundle exec rails init
 ```
 
 It should churn and gurgle for a bit as it loads data. Then it will ask you for a user name and email to generate a super user account. Its final act will be to give you the password. Finally, `exit` to get out of the dokku shell. You now have a running HistoryForge!
+
+## Settings
+Visit the URL for your HF installation. Log in with the admin email and password that you just created. You should see an Admin menu on the top bar. Click on it and then on Settings. This is where you control which censuses are active, and where you need to enter additional configuration variables to make HistoryForge work.
+
+### Google Maps
+Google Maps are at the heart of HistoryForge. You'll need to get an API key to use Google Maps. As this is a common procedure in the world, Google has [instructions](https://developers.google.com/maps/documentation/javascript/get-api-key).
+Set up Google API Console with billing. You'll need to add the Maps Javascript API and the Geocoding API. Paste the keys into the relevant spots. There is room for two so that you can limit the public maps key to your domain and limit the geocoding key to server access only. 
+
+### ReCaptcha
+Unless you want your contact form to pelt you with all kinds of spam, you'll need to set up a free ReCaptcha account. Go to [google.com/recaptcha](https://google.com/recaptcha) and create a V2 Checkbox. Enter the keys into the example config.
+
+### Default Map Center
+Go to Google Maps and find the center of the locality that is the heart of your HistoryForge. Once you've found it, the URL should be something like https://www.google.com/maps/@42.4449141,-76.4981328,15z. The latitude is the number after the "/@". The longitude is the second number, between the commas. The last number, ending in "z", is the zoom level, which isn't needed here.
+
+### Sponsor
+Finally you'll need to tell HistoryForge where to send contact emails and who is sending them. Also the name and URL of the sponsoring organization.
