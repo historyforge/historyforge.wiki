@@ -25,7 +25,7 @@ You can quickly generate the secret keys by running `rake secret` and copying th
 ## Prepare the Database
 First copy the database.yml file into place:
 ```
-cp config/database.yml.example config/database.yml
+cp config/database.example.yml config/database.yml
 ```
 
 It will create two databases, a development database named "historyforge", and a test database named "historyforge_test". Let's go ahead and do that:
