@@ -35,7 +35,7 @@ rails db:create
 
 Now load the schema and seed data into the new database:
 ```
-rails schema:load db:seed
+rails db:schema:load db:seed
 ```
 
 And run the script that creates your admin user:
