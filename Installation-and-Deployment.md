@@ -128,7 +128,7 @@ Google Maps are at the heart of HistoryForge. You'll need to get an API key to u
 Set up Google API Console with billing. You'll need to add the Maps Javascript API and the Geocoding API. Paste the keys into the relevant spots. There is room for two so that you can limit the public maps key to your domain and limit the geocoding key to server access only. 
 
 ### ReCaptcha
-Unless you want your contact form to pelt you with all kinds of spam, you'll need to set up a free ReCaptcha account. Go to [google.com/recaptcha](https://google.com/recaptcha) and create a V2 Checkbox. Enter the keys into the example config.
+Unless you want your contact form to pelt you with all kinds of spam, you'll need to set up a free ReCaptcha account. Go to [google.com/recaptcha](https://google.com/recaptcha) and create a Recaptcha of type "V3". Enter the keys into the relevant Settings form.
 
 ### Default Map Center
 Go to Google Maps and find the center of the locality that is the heart of your HistoryForge. Once you've found it, the URL should be something like https://www.google.com/maps/@42.4449141,-76.4981328,15z. The latitude is the number after the "/@". The longitude is the second number, between the commas. The last number, ending in "z", is the zoom level, which isn't needed here.
